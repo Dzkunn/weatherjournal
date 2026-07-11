@@ -44,16 +44,17 @@ app.use((err, req, res, next) => {
   res.status(500).json({ success: false, message: 'Internal server error' });
 });
 
-// ── Start ─────────────────────────────────────────────────────────────────────
-app.listen(PORT, () => {
-  console.log(`\n🚀 WeatherJournal Backend berjalan di http://localhost:${PORT}`);
-  console.log(`🔥 Firebase Project: ${process.env.FIREBASE_PROJECT_ID}`);
-  console.log(`\nEndpoints:`);
-  console.log(`  GET    http://localhost:${PORT}/api/weather/current?city=Jakarta`);
-  console.log(`  GET    http://localhost:${PORT}/api/journals`);
-  console.log(`  POST   http://localhost:${PORT}/api/journals`);
-  console.log(`  PUT    http://localhost:${PORT}/api/journals/:id`);
-  console.log(`  DELETE http://localhost:${PORT}/api/journals/:id\n`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`\n🚀 WeatherJournal Backend berjalan di http://localhost:${PORT}`);
+    console.log(`🔥 Firebase Project: ${process.env.FIREBASE_PROJECT_ID}`);
+    console.log(`\nEndpoints:`);
+    console.log(`  GET    http://localhost:${PORT}/api/weather/current?city=Jakarta`);
+    console.log(`  GET    http://localhost:${PORT}/api/journals`);
+    console.log(`  POST   http://localhost:${PORT}/api/journals`);
+    console.log(`  PUT    http://localhost:${PORT}/api/journals/:id`);
+    console.log(`  DELETE http://localhost:${PORT}/api/journals/:id\n`);
+  });
+}
 
 module.exports = app;
